@@ -1,0 +1,5 @@
+# some examples
+tcp dport 443
+tcp sport 22
+tcp port 1000-2000
+udp dport 53
