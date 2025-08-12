@@ -23,23 +23,26 @@ Supports:
 # Build & Run
 
 ## Create IP tables rules
+```bash
 sudo iptables -A INPUT -j NFQUEUE --queue-num 0 
-
 sudo ip6tables -A INPUT -j NFQUEUE --queue-num 0
+```
 
 ## Remove these rules after running
+```bash
 sudo iptables -F
-
 sudo ip6tables -F
+```
 
 ## Build
+```bash
 mkdir -p build
-
 cd build
-
 cmake ..
-
 make
+```
 
 ## Run
+```bash
 sudo ./src/packetwall_cli
+```
