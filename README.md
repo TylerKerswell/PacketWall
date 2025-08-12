@@ -30,6 +30,8 @@ sudo ip6tables -A INPUT -j NFQUEUE --queue-num 0
 ## Remove these rules after running
 sudo iptables -F
 
+sudo ip6tables -F
+
 ## Build
 mkdir -p build
 
