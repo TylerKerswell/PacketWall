@@ -56,11 +56,11 @@ int cb(struct nfq_q_handle *qh, struct nfgenmsg *nfmsg, struct nfq_data *nfa, vo
 void dump_printer(const parsed_packet_t *parsed) {
     // Get timestamp
     struct timeval tv;
-    struct tm tm_info;
     char time_str[32];
     gettimeofday(&tv, NULL);
-    localtime_r(&tv.tv_sec, &tm_info);
-    strftime(time_str, sizeof(time_str), "%H:%M:%S", &tm_info);
+    time_t raw_time = tv.tv_sec;
+    struct tm *tm_info = localtime(&raw_time);
+    strftime(time_str, sizeof(time_str), "%H:%M:%S", tm_info);
 
     // grab addr
     char src[INET6_ADDRSTRLEN] = "?", dst[INET6_ADDRSTRLEN] = "?";
@@ -79,8 +79,8 @@ void dump_printer(const parsed_packet_t *parsed) {
         uint16_t tcp_flags = parsed->layer4.header.tcp.data_offset_flags & 0x01FF;
         char flag_str[16];
         tcp_flags_to_str(tcp_flags, flag_str, sizeof(flag_str));
-        uint32_t seq = ntohl(parsed->layer4.header.tcp.seq_num);
-        uint32_t ack = ntohl(parsed->layer4.header.tcp.ack_num);
+        uint32_t seq = parsed->layer4.header.tcp.seq_num;
+        uint32_t ack = parsed->layer4.header.tcp.ack_num;
 
         printf("%s.%06ld IP %s:%u > %s:%u: Flags [%s], seq %u, ack %u, win %u, len %u\n",
             time_str, (long)tv.tv_usec,
@@ -88,7 +88,7 @@ void dump_printer(const parsed_packet_t *parsed) {
             flag_str,
             seq,
             ack,
-            ntohs(parsed->layer4.header.tcp.window_size),
+            parsed->layer4.header.tcp.window_size,
             parsed->payload_len
         );
     } else if (parsed->layer4.protocol == UDP) {

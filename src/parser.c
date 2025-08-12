@@ -178,6 +178,12 @@ layer4_info_t* parse_layer_4(packet_t packet, uint64_t *offset, enum layer_4_typ
 
         stats.tcp++;
         memcpy(&l4_hdr->header.tcp, &packet.data[*offset], sizeof(tcp_hdr_t));
+        l4_hdr->header.tcp.src_port = ntohs(l4_hdr->header.tcp.src_port);
+        l4_hdr->header.tcp.dst_port = ntohs(l4_hdr->header.tcp.dst_port);
+        l4_hdr->header.tcp.seq_num = ntohl(l4_hdr->header.tcp.seq_num);
+        l4_hdr->header.tcp.ack_num = ntohl(l4_hdr->header.tcp.ack_num);
+        l4_hdr->header.tcp.window_size = ntohs(l4_hdr->header.tcp.window_size);
+        l4_hdr->header.tcp.urgent_pointer = ntohs(l4_hdr->header.tcp.urgent_pointer);
 
         // fill out metadata
         l4_hdr->src_port = ntohs(l4_hdr->header.tcp.src_port);

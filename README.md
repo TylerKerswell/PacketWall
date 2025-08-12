@@ -1,4 +1,4 @@
-# Netfilter Packet Filter
+# PacketWall Packet Filter
 
 A Linux-based packet inspection and filtering tool using **Netfilter NFQUEUE**.  
 Supports:
@@ -20,13 +20,24 @@ Supports:
 - `iptables` / `ip6tables` (or `nftables`) for queuing packets
 
 
-# Command to run before starting the firewall:
+# Build & Run
+
+## Create IP tables rules
 sudo iptables -A INPUT -j NFQUEUE --queue-num 0 
 
 sudo ip6tables -A INPUT -j NFQUEUE --queue-num 0
 
-# Command to compile and run:
-gcc -o packetwall sniffer.c parser.c filter.c -lnetfilter_queue
+## Remove these rules after running
+sudo iptables -F
 
-# then to run:
-./packetwall
+## Build
+mkdir -p build
+
+cd build
+
+cmake ..
+
+make
+
+## Run
+sudo ./src/packetwall_cli

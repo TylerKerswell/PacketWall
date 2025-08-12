@@ -6,8 +6,8 @@
 #ifndef FILTER_H
 #define FILTER_H
 
-#define IP_FILE "IpBlockList.txt"
-#define PORT_FILE "PortBlockList.txt"
+#define IP_FILE "../configurations/IpBlockList.txt"
+#define PORT_FILE "../configurations/PortBlockList.txt"
 
 // initalizes the filter by loading confiugurations
 int filter_init();
